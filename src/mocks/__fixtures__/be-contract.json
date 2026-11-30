@@ -1,0 +1,400 @@
+{
+  "login": {
+    "accessToken": "<jwt>",
+    "tokenType": "Bearer",
+    "expiresIn": 900
+  },
+  "me": {
+    "id": "3e3cbc14-bf2a-473c-987e-2ea7e647d982",
+    "fullName": "Học Viên Mẫu",
+    "email": "student@sakura.vn",
+    "role": "student",
+    "subscription": {
+      "tier": "free"
+    }
+  },
+  "level": {
+    "level": "N5",
+    "label": "Nhập môn",
+    "title": "JLPT N5 — Nhập môn & Sơ cấp",
+    "vocabGoal": "100 Kanji • 800 Từ vựng",
+    "grammarGoal": "85 Cấu trúc căn bản",
+    "sampleSentenceJp": "毎日少しずつ日本語を勉強しましょう。"
+  },
+  "lessonSummary": {
+    "id": "00000000-0000-4000-8000-000000000101",
+    "level": "N5",
+    "title": "Bài 12: So sánh hơn với ～より ～のほうが",
+    "description": "Cách đặt câu so sánh giữa hai sự vật, địa điểm hoặc phương tiện di chuyển trong tiếng Nhật.",
+    "skill": {
+      "id": "94ca5370-53bc-4865-9238-74619feda63d",
+      "name": "Ngữ pháp & So sánh"
+    },
+    "durationMinutes": 25,
+    "accessTier": "free",
+    "sortOrder": 1,
+    "vocabCount": 2,
+    "grammarCount": 2,
+    "locked": false,
+    "completed": false
+  },
+  "lessonDetail": {
+    "id": "00000000-0000-4000-8000-000000000101",
+    "level": "N5",
+    "title": "Bài 12: So sánh hơn với ～より ～のほうが",
+    "description": "Cách đặt câu so sánh giữa hai sự vật, địa điểm hoặc phương tiện di chuyển trong tiếng Nhật.",
+    "skill": {
+      "id": "94ca5370-53bc-4865-9238-74619feda63d",
+      "name": "Ngữ pháp & So sánh"
+    },
+    "durationMinutes": 25,
+    "accessTier": "free",
+    "sortOrder": 1,
+    "vocabCount": 2,
+    "grammarCount": 2,
+    "vocab": [
+      {
+        "id": "00000000-0000-4000-8000-000000001100",
+        "position": 0,
+        "kanji": "新幹線",
+        "furigana": "しんかんせん",
+        "romaji": "shinkansen",
+        "hanViet": "TÂN CÁN TUYẾN",
+        "meaning": "Tàu siêu tốc Shinkansen",
+        "exampleJp": "新幹線はバスより速いです。",
+        "exampleVi": "Tàu siêu tốc nhanh hơn xe buýt.",
+        "tip": "Tân (mới) + Cán (trục chính) + Tuyến (đường ray)."
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001101",
+        "position": 1,
+        "kanji": "季節",
+        "furigana": "きせつ",
+        "romaji": "kisetsu",
+        "hanViet": "QUÝ TIẾT",
+        "meaning": "Mùa trong năm",
+        "exampleJp": "一年で秋が一番好きです。",
+        "exampleVi": "Trong một năm tôi thích mùa thu nhất.",
+        "tip": "Quý (mùa) + Tiết (thời tiết)."
+      }
+    ],
+    "grammars": [
+      {
+        "id": "00000000-0000-4000-8000-000000002100",
+        "position": 0,
+        "pattern": "A は B より [Tính từ] です",
+        "structure": "Danh từ 1 + は + Danh từ 2 + より + Tính từ + です",
+        "meaning": "A thì [tính chất] hơn B",
+        "nuance": "Trợ từ より đứng ngay sau đối tượng được đem ra làm mốc so sánh.",
+        "exampleJp": "東京は大阪より人が多いです。",
+        "exampleVi": "Tokyo thì đông người hơn Osaka."
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000002101",
+        "position": 1,
+        "pattern": "A と B と どちらが [Tính từ] ですか",
+        "structure": "Danh từ 1 + と + Danh từ 2 + と + どちらが + Tính từ + ですか",
+        "meaning": "Giữa A và B thì cái nào [tính chất] hơn?",
+        "nuance": "Câu trả lời thường dùng ～のほうが để nhấn mạnh lựa chọn.",
+        "exampleJp": "サッカーと野球とどちらがおもしろいですか。",
+        "exampleVi": "Giữa bóng đá và bóng chày thì môn nào thú vị hơn?"
+      }
+    ],
+    "quizzes": [
+      {
+        "id": "00000000-0000-4000-8000-000000003100",
+        "question": "飛行機は船（　　　）ずっと速いです。",
+        "options": [
+          "ほど",
+          "より",
+          "から",
+          "まで"
+        ],
+        "hint": "Máy bay nhanh hơn tàu thủy nhiều."
+      }
+    ],
+    "completed": false
+  },
+  "flashcard": {
+    "id": "00000000-0000-4000-8000-000000001100",
+    "position": 0,
+    "kanji": "新幹線",
+    "furigana": "しんかんせん",
+    "romaji": "shinkansen",
+    "hanViet": "TÂN CÁN TUYẾN",
+    "meaning": "Tàu siêu tốc Shinkansen",
+    "exampleJp": "新幹線はバスより速いです。",
+    "exampleVi": "Tàu siêu tốc nhanh hơn xe buýt.",
+    "tip": "Tân (mới) + Cán (trục chính) + Tuyến (đường ray).",
+    "lessonId": "00000000-0000-4000-8000-000000000101"
+  },
+  "problem403": {
+    "detail": "Bài học này thuộc gói Pro.",
+    "instance": "/api/v1/lessons/00000000-0000-4000-8000-000000000102",
+    "status": 403,
+    "title": "Forbidden",
+    "code": "LESSON_REQUIRES_PRO",
+    "requestId": "87b61849-2fe8-4515-b844-6b1999d9a6a5"
+  },
+  "problem422": {
+    "detail": "Cấp độ phải là N5, N4, N3, N2 hoặc N1",
+    "instance": "/api/v1/levels/N9/lessons",
+    "status": 422,
+    "title": "Unprocessable Content",
+    "code": "VALIDATION_FAILED",
+    "fieldErrors": [
+      {
+        "field": "level",
+        "message": "Cấp độ phải là N5, N4, N3, N2 hoặc N1"
+      }
+    ],
+    "requestId": "5ba569a0-d913-446f-9d09-383a58e6fd6e"
+  },
+  "problem401": {
+    "type": "about:blank",
+    "title": "Chưa đăng nhập hoặc token không hợp lệ",
+    "status": 401,
+    "detail": "Chưa đăng nhập hoặc token không hợp lệ",
+    "code": "UNAUTHENTICATED",
+    "requestId": "8ceb6abd-2ae6-4f72-9cd8-7df995595ebe"
+  },
+  "stats": {
+    "xp": 0,
+    "streakDays": 0,
+    "completedLessonIds": [],
+    "daily": {
+      "cardsDone": 0,
+      "cardsGoal": 20,
+      "listeningMinutes": 0,
+      "listeningGoal": 10
+    }
+  },
+  "cardProgress": {
+    "xpAwarded": 10,
+    "totalXp": 10
+  },
+  "quizAnswer": {
+    "correct": false,
+    "correctIndex": 1,
+    "explanation": "Dùng trợ từ より sau 船 (tàu thủy) để diễn đạt ý \"nhanh hơn tàu thủy\".",
+    "xpAwarded": 0,
+    "totalXp": 10
+  },
+  "lessonProgress": {
+    "xpAwarded": 50,
+    "totalXp": 60
+  },
+  "settings": {
+    "dailyCardsGoal": 30,
+    "dailyListeningGoalMin": 10,
+    "lastLevel": "N5"
+  },
+  "plan": {
+    "id": "29b4dae3-4d98-4d89-b8e0-aaa921e41939",
+    "code": "pro_1m",
+    "name": "Hội Viên Pro 1 Tháng",
+    "description": "Mở khóa toàn bộ bài giảng, Flashcard Hán Việt & luyện đề N5–N1.",
+    "priceVnd": 149000,
+    "periodLabel": "/ tháng",
+    "durationDays": 30,
+    "badge": "Phổ biến nhất",
+    "features": [
+      {
+        "text": "Mở khóa 100% bài học N5 – N1",
+        "included": true
+      },
+      {
+        "text": "Kho Flashcard Kanji Hán Việt đầy đủ",
+        "included": true
+      },
+      {
+        "text": "Luyện đề JLPT & chấm điểm chi tiết",
+        "included": true
+      },
+      {
+        "text": "Không giới hạn thiết bị học tập",
+        "included": true
+      }
+    ],
+    "purchasable": true
+  },
+  "planFree": {
+    "id": "95546210-ab0a-4694-aaf4-6a3256984c1a",
+    "code": "free",
+    "name": "Học Thử Miễn Phí",
+    "description": "Làm quen phương pháp học Hán Việt & giao diện trước khi đăng ký.",
+    "priceVnd": 0,
+    "periodLabel": "/ trọn đời",
+    "features": [
+      {
+        "text": "Học thử bài mở đầu mỗi cấp N5–N1",
+        "included": true
+      },
+      {
+        "text": "Trải nghiệm Flashcard 3D & phát âm",
+        "included": true
+      },
+      {
+        "text": "Làm Mini Quiz các bài miễn phí",
+        "included": true
+      },
+      {
+        "text": "Khóa các chuyên đề nâng cao (Pro)",
+        "included": false
+      }
+    ],
+    "purchasable": false
+  },
+  "order": {
+    "id": "95f6756e-4b89-4530-95d6-63d38f64cf85",
+    "planId": "29b4dae3-4d98-4d89-b8e0-aaa921e41939",
+    "amountVnd": 149000,
+    "status": "pending",
+    "transferContent": "SAKURAV8K8EHXD",
+    "qrImageUrl": "https://img.vietqr.io/image/MOCK-0000-compact.png?amount=149000&addInfo=SAKURAV8K8EHXD",
+    "expiresAt": "2026-11-23T04:29:33.105234Z"
+  },
+  "devMarkPaid": {
+    "result": "matched"
+  },
+  "devDowngrade": {
+    "canceled": 1
+  },
+  "adminStats": {
+    "totalLessons": 7,
+    "published": 7,
+    "totalFlashcards": 9,
+    "drafts": 0
+  },
+  "adminPage": {
+    "page": 0,
+    "size": 1,
+    "totalElements": 2
+  },
+  "adminRow": {
+    "id": "00000000-0000-4000-8000-000000000101",
+    "level": "N5",
+    "title": "Bài 12: So sánh hơn với ～より ～のほうが",
+    "description": "Cách đặt câu so sánh giữa hai sự vật, địa điểm hoặc phương tiện di chuyển trong tiếng Nhật.",
+    "skill": {
+      "id": "94ca5370-53bc-4865-9238-74619feda63d",
+      "name": "Ngữ pháp & So sánh"
+    },
+    "durationMinutes": 25,
+    "accessTier": "free",
+    "status": "published",
+    "sortOrder": 1,
+    "vocabCount": 2,
+    "grammarCount": 2,
+    "quizCount": 1,
+    "firstGrammar": "A は B より [Tính từ] です",
+    "version": 0,
+    "updatedAt": "2026-11-23T03:59:24.366908Z"
+  },
+  "adminLesson": {
+    "id": "00000000-0000-4000-8000-000000000101",
+    "level": "N5",
+    "title": "Bài 12: So sánh hơn với ～より ～のほうが",
+    "description": "Cách đặt câu so sánh giữa hai sự vật, địa điểm hoặc phương tiện di chuyển trong tiếng Nhật.",
+    "skill": {
+      "id": "94ca5370-53bc-4865-9238-74619feda63d",
+      "name": "Ngữ pháp & So sánh"
+    },
+    "durationMinutes": 25,
+    "accessTier": "free",
+    "status": "published",
+    "sortOrder": 1,
+    "vocabCount": 2,
+    "grammarCount": 2,
+    "version": 0,
+    "createdAt": "2026-11-23T03:59:24.366908Z",
+    "updatedAt": "2026-11-23T03:59:24.366908Z",
+    "vocab": [
+      {
+        "id": "00000000-0000-4000-8000-000000001100",
+        "position": 0,
+        "kanji": "新幹線",
+        "furigana": "しんかんせん",
+        "romaji": "shinkansen",
+        "hanViet": "TÂN CÁN TUYẾN",
+        "meaning": "Tàu siêu tốc Shinkansen",
+        "exampleJp": "新幹線はバスより速いです。",
+        "exampleVi": "Tàu siêu tốc nhanh hơn xe buýt.",
+        "tip": "Tân (mới) + Cán (trục chính) + Tuyến (đường ray)."
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001101",
+        "position": 1,
+        "kanji": "季節",
+        "furigana": "きせつ",
+        "romaji": "kisetsu",
+        "hanViet": "QUÝ TIẾT",
+        "meaning": "Mùa trong năm",
+        "exampleJp": "一年で秋が一番好きです。",
+        "exampleVi": "Trong một năm tôi thích mùa thu nhất.",
+        "tip": "Quý (mùa) + Tiết (thời tiết)."
+      }
+    ],
+    "grammars": [
+      {
+        "id": "00000000-0000-4000-8000-000000002100",
+        "position": 0,
+        "pattern": "A は B より [Tính từ] です",
+        "structure": "Danh từ 1 + は + Danh từ 2 + より + Tính từ + です",
+        "meaning": "A thì [tính chất] hơn B",
+        "nuance": "Trợ từ より đứng ngay sau đối tượng được đem ra làm mốc so sánh.",
+        "exampleJp": "東京は大阪より人が多いです。",
+        "exampleVi": "Tokyo thì đông người hơn Osaka."
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000002101",
+        "position": 1,
+        "pattern": "A と B と どちらが [Tính từ] ですか",
+        "structure": "Danh từ 1 + と + Danh từ 2 + と + どちらが + Tính từ + ですか",
+        "meaning": "Giữa A và B thì cái nào [tính chất] hơn?",
+        "nuance": "Câu trả lời thường dùng ～のほうが để nhấn mạnh lựa chọn.",
+        "exampleJp": "サッカーと野球とどちらがおもしろいですか。",
+        "exampleVi": "Giữa bóng đá và bóng chày thì môn nào thú vị hơn?"
+      }
+    ],
+    "quizzes": [
+      {
+        "id": "00000000-0000-4000-8000-000000003100",
+        "question": "飛行機は船（　　　）ずっと速いです。",
+        "hint": "Máy bay nhanh hơn tàu thủy nhiều.",
+        "options": [
+          "ほど",
+          "より",
+          "から",
+          "まで"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dùng trợ từ より sau 船 (tàu thủy) để diễn đạt ý \"nhanh hơn tàu thủy\"."
+      }
+    ]
+  },
+  "adminSkill": {
+    "id": "5541287f-caaa-46b9-bc8f-6507c70bca47",
+    "name": "Kanji & Âm Hán Việt"
+  },
+  "importReport": {
+    "toCreate": 0,
+    "toUpdate": 0,
+    "toSoftDelete": 0,
+    "errors": []
+  },
+  "adminReorder422": {
+    "detail": "Phải đủ và đúng tập bài (chưa xóa) của cấp N5",
+    "instance": "/api/v1/admin/lessons/reorder",
+    "status": 422,
+    "title": "Unprocessable Content",
+    "code": "VALIDATION_FAILED",
+    "fieldErrors": [
+      {
+        "message": "Phải đủ và đúng tập bài (chưa xóa) của cấp N5",
+        "field": "orderedIds"
+      }
+    ],
+    "requestId": "9985fc49-e01f-4519-be56-731f51742611"
+  }
+}
