@@ -1,6 +1,12 @@
 node_modules
 dist
 *.local
-.env.local
+.env
+.env.*
+!.env.example
+.vercel
+coverage
+*.log
+.DS_Store
 playwright-report
 test-results

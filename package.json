@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite",
     "dev:mock": "VITE_USE_MSW=true vite",
-    "build": "tsc --noEmit && vite build && rm -f dist/mockServiceWorker.js",
+    "build": "tsc --noEmit && vite build && node -e \"require('node:fs').rmSync('dist/mockServiceWorker.js',{force:true})\"",
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
