@@ -102,7 +102,7 @@ describe.runIf(process.env.REAL_BE)('Admin CMS: FE apiClient ↔ backend thật'
 
       // ---- học viên thấy sau ≤ ~40 s (cache BFF 10 s)
       const email = `fe.admin.${Date.now()}@example.com`;
-      const studentTok = (await api.post<AuthResponse>('/auth/register', { email, password: 'Secret#123', fullName: 'FE Admin Real' }, { auth: false })).accessToken;
+      const studentTok = (await api.post<AuthResponse>('/auth/register', { email, password: 'Secret#123', confirmPassword: 'Secret#123', fullName: 'FE Admin Real' }, { auth: false })).accessToken;
       useAuthStore.getState().setSession(studentTok);
       let seen = false;
       for (let i = 0; i < 40 && !seen; i++) {

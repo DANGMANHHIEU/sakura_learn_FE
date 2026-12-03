@@ -63,10 +63,12 @@ const asLevel = (v: unknown) => String(v).toUpperCase() as JlptLevel;
 
 const auth: HttpHandler[] = [
   http.post(`${P}/auth/register`, async ({ request }) => {
-    const b = (await request.json()) as { email?: string; password?: string; fullName?: string };
+    const b = (await request.json()) as { email?: string; password?: string; confirmPassword?: string; fullName?: string };
     const fieldErrors: { field: string; message: string }[] = [];
     if (!b.email || !/^\S+@\S+\.\S+$/.test(b.email)) fieldErrors.push({ field: 'email', message: 'Email không hợp lệ' });
     if (!b.password || b.password.length < 8) fieldErrors.push({ field: 'password', message: 'Mật khẩu tối thiểu 8 ký tự' });
+    if (!b.confirmPassword) fieldErrors.push({ field: 'confirmPassword', message: 'Vui lòng nhập lại mật khẩu' });
+    else if (b.password && b.confirmPassword !== b.password) fieldErrors.push({ field: 'confirmPassword', message: 'Mật khẩu xác nhận không khớp' });
     if (!b.fullName?.trim()) fieldErrors.push({ field: 'fullName', message: 'Vui lòng nhập họ tên' });
     if (fieldErrors.length) return problem(422, 'VALIDATION_FAILED', 'Dữ liệu không hợp lệ', { fieldErrors });
     if (db.userByEmail(b.email!)) return problem(409, 'EMAIL_TAKEN', 'Email đã được đăng ký');

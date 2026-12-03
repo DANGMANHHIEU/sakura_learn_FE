@@ -54,8 +54,22 @@ describe('LoginPage', () => {
     await user.type(await screen.findByLabelText('Họ và tên'), 'Ai Đó');
     await user.type(screen.getByLabelText('Email'), 'student@sakura.vn');
     await user.type(screen.getByLabelText(/Mật khẩu/), 'matkhau123');
+    await user.type(screen.getByLabelText('Nhập lại mật khẩu'), 'matkhau123');
     await user.click(screen.getByRole('button', { name: 'Đăng ký' }));
     expect(await screen.findByText('Email này đã được đăng ký.')).toBeInTheDocument();
+  });
+
+  it('đăng ký: nhập lại mật khẩu không khớp → lỗi ở ô xác nhận', async () => {
+    useAuthStore.getState().setAnonymous();
+    renderRoutes(routes, ['/register']);
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText('Họ và tên'), 'Ai Đó');
+    await user.type(screen.getByLabelText('Email'), 'new@sakura.vn');
+    await user.type(screen.getByLabelText(/Mật khẩu/), 'matkhau123');
+    await user.type(screen.getByLabelText('Nhập lại mật khẩu'), 'khac12345');
+    await user.click(screen.getByRole('button', { name: 'Đăng ký' }));
+    expect(await screen.findByText('Mật khẩu xác nhận không khớp')).toBeInTheDocument();
+    expect(useAuthStore.getState().status).toBe('anonymous');
   });
 });
 

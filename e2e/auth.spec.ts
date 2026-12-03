@@ -10,6 +10,7 @@ test.describe('(a) đăng ký → đăng xuất → đăng nhập, F5 giữ phi�
     await page.getByLabel('Họ và tên').fill('Người Dùng E2E');
     await page.getByLabel('Email').fill(email);
     await page.getByLabel(/Mật khẩu/).fill(password);
+    await page.getByLabel('Nhập lại mật khẩu').fill(password);
     await page.getByRole('button', { name: 'Đăng ký' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Xin chào, Người Dùng E2E');
 

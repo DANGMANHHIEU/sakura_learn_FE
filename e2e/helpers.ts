@@ -24,7 +24,7 @@ export async function registerViaApi(request: APIRequestContext, prefix = 'e2e')
   const email = `${prefix}.${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}@example.com`;
   const password = 'Secret#12345';
   const fullName = `E2E ${prefix}`;
-  const r = await postWithBackoff(request, '/api/v1/auth/register', { email, password, fullName });
+  const r = await postWithBackoff(request, '/api/v1/auth/register', { email, password, confirmPassword: password, fullName });
   expect(r.status(), await r.text()).toBe(201);
   const { accessToken } = (await r.json()) as { accessToken: string };
   return { email, password, fullName, accessToken };

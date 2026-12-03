@@ -61,7 +61,7 @@ describe.runIf(process.env.REAL_BE)('FE apiClient ↔ backend thật: học tậ
 
   it('đăng ký → học thẻ/quiz/bài (XP idempotent) → /me/stats; bài Pro chặn cả 3 thao tác ghi; mua gói bằng dev mark-paid ⇒ bài Pro mở', async () => {
     const email = `fe.real.${Date.now()}@example.com`;
-    const auth = await api.post<AuthResponse>('/auth/register', { email, password: 'Secret#123', fullName: 'FE Real' }, { auth: false });
+    const auth = await api.post<AuthResponse>('/auth/register', { email, password: 'Secret#123', confirmPassword: 'Secret#123', fullName: 'FE Real' }, { auth: false });
     useAuthStore.getState().setSession(auth.accessToken);
 
     const lessons = await api.get<LessonSummary[]>('/levels/N5/lessons');

@@ -27,7 +27,7 @@ export function RegisterPage() {
     } catch (e) {
       if (isApiError(e)) {
         // VALIDATION_FAILED → gán vào từng trường (FE.md §10.2); EMAIL_TAKEN → trường email
-        for (const fe of e.fieldErrors) if (fe.field === 'email' || fe.field === 'password' || fe.field === 'fullName') setError(fe.field, { message: fe.message });
+        for (const fe of e.fieldErrors) if (fe.field === 'email' || fe.field === 'password' || fe.field === 'confirmPassword' || fe.field === 'fullName') setError(fe.field, { message: fe.message });
         if (e.code === 'EMAIL_TAKEN') setError('email', { message: describeError(e) });
       }
     }
@@ -42,6 +42,7 @@ export function RegisterPage() {
         <Input label="Họ và tên" autoComplete="name" error={errors.fullName?.message} {...register('fullName')} />
         <Input label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
         <Input label="Mật khẩu (tối thiểu 8 ký tự)" type="password" autoComplete="new-password" error={errors.password?.message} {...register('password')} />
+        <Input label="Nhập lại mật khẩu" type="password" autoComplete="new-password" error={errors.confirmPassword?.message} {...register('confirmPassword')} />
         {showGeneral && <p role="alert" className="text-sm font-semibold text-red-700">{describeError(err)}</p>}
         <Button type="submit" loading={registerMutation.isPending} className="w-full">Đăng ký</Button>
       </form>
