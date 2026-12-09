@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-do
 import { setSessionExpiredHandler } from '@/api/client';
 import { PageSkeleton } from '@/components/ui/Skeleton';
 import { LoginPage } from '@/features/auth/LoginPage';
+import { OAuthCallbackPage } from '@/features/auth/OAuthCallbackPage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import { RequireRole } from '@/features/auth/RequireRole';
@@ -21,6 +22,7 @@ const lazyEl = (el: JSX.Element) => <Suspense fallback={<PageSkeleton />}>{el}</
 export const routes: RouteObject[] = [
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },
+  { path: '/auth/callback', element: <OAuthCallbackPage /> },
   {
     element: <RequireAuth />,
     children: [
@@ -62,7 +64,7 @@ export function createAppRouter() {
   // Phiên hết hạn (refresh thất bại) → /login?next=… (FE.md §7)
   setSessionExpiredHandler(() => {
     const { pathname, search } = router.state.location;
-    if (pathname === '/login' || pathname === '/register') return;
+    if (pathname === '/login' || pathname === '/register' || pathname === '/auth/callback') return;
     void router.navigate(`/login?next=${encodeURIComponent(pathname + search)}`, { replace: true });
   });
   return router;

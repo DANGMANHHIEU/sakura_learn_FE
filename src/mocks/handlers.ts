@@ -96,6 +96,33 @@ const auth: HttpHandler[] = [
     persistRefreshTokens();
     return new HttpResponse(null, { status: 204, headers: { 'Set-Cookie': 'refresh_token=; Path=/api/v1/auth; Max-Age=0' } });
   }),
+  http.get(`${P}/auth/oauth2/:provider`, ({ params, request }) => {
+    const provider = String(params.provider ?? '').toLowerCase();
+    if (provider !== 'google' && provider !== 'facebook') {
+      return HttpResponse.redirect(new URL('/login?oauth_error=provider_unavailable', request.url).toString(), 302);
+    }
+    const email = provider === 'google' ? 'google.user@sakura.vn' : 'facebook.user@sakura.vn';
+    let u = db.userByEmail(email);
+    if (!u) {
+      u = {
+        id: db.nextId(),
+        email,
+        password: '',
+        fullName: provider === 'google' ? 'Học viên Google' : 'Học viên Facebook',
+        role: 'student',
+      };
+      db.users.push(u);
+    }
+    const next = new URL(request.url).searchParams.get('next') ?? '';
+    const cb = next ? `/auth/callback?next=${encodeURIComponent(next)}` : '/auth/callback';
+    return new HttpResponse(null, {
+      status: 302,
+      headers: {
+        Location: new URL(cb, request.url).toString(),
+        'Set-Cookie': refreshCookie(mintRefresh(u)),
+      },
+    });
+  }),
 ];
 
 const learner: HttpHandler[] = [

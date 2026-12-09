@@ -1,7 +1,7 @@
 import type { AuthResponse, Me } from '@/types/curriculum';
 import { api } from './client';
 
-export interface LoginInput { email: string; password: string }
+export interface LoginInput { email: string; password: string; rememberMe?: boolean }
 export interface RegisterInput extends LoginInput { fullName: string; confirmPassword: string }
 
 export const authApi = {
