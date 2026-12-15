@@ -83,8 +83,13 @@ function LessonBody({ lesson, search }: { lesson: LessonDetail; search: string }
   quizSearch.set('tab', 'grammar');
   quizSearch.set('lesson', lesson.id);
   const toast = useToastStore((s) => s.push);
-  const playItems = useMemo(() => lesson.vocab.map((v) => ({ text: v.furigana, audioUrl: v.audioUrl })), [lesson.vocab]);
+  const playItems = useMemo(
+    () => lesson.vocab.map((v) => ({ text: v.furigana, audioUrl: v.audioUrl, example: v.exampleJp })),
+    [lesson.vocab],
+  );
   const player = useVocabAutoPlay(playItems);
+  const unsupported = () => toast('Trình duyệt chưa hỗ trợ phát âm tiếng Nhật.', 'error');
+  const playFrom = (i: number) => { if (!player.playFrom(i)) unsupported(); };
   const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
   // Cuộn từ đang đọc vào giữa khung nhìn.
   useEffect(() => {
@@ -108,7 +113,7 @@ function LessonBody({ lesson, search }: { lesson: LessonDetail; search: string }
           <VocabAutoPlayBar
             player={player}
             total={lesson.vocab.length}
-            onUnsupported={() => toast('Trình duyệt chưa hỗ trợ phát âm tiếng Nhật.', 'error')}
+            onUnsupported={unsupported}
           />
         )}
         <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
@@ -122,7 +127,20 @@ function LessonBody({ lesson, search }: { lesson: LessonDetail; search: string }
                 player.status !== 'idle' && player.index === i && 'bg-blue-50 ring-2 ring-inset ring-blue-300',
               )}
             >
-              <div>
+              <div
+                role="button"
+                tabIndex={0}
+                aria-label={`Nghe tự động từ ${v.furigana} trở đi`}
+                title="Bấm để nghe tự động từ đây"
+                className="min-w-0 flex-1 cursor-pointer rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                onClick={() => {
+                  if (window.getSelection()?.toString()) return; // đang bôi đen chữ để copy ⇒ không phát
+                  playFrom(i);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playFrom(i); }
+                }}
+              >
                 <p className="text-xl font-bold"><FuriganaRuby kanji={v.kanji} furigana={v.furigana} /></p>
                 {v.hanViet && <span className="mr-2 rounded bg-rose-100 px-1.5 py-0.5 text-xs font-bold text-rose-800">{v.hanViet}</span>}
                 <span className="text-sm font-semibold text-slate-800">{v.meaning}</span>
