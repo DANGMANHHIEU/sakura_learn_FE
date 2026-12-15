@@ -1,5 +1,5 @@
 import { CheckCircle2 } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { isApiError } from '@/api/errors';
 import { AudioSpeakerBtn } from '@/components/shared/AudioSpeakerBtn';
@@ -11,10 +11,14 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { GrammarPatternList } from '@/features/grammar-quiz/GrammarPatternList';
 import { useMe } from '@/features/auth/useAuth';
 import { useSetLessonCompleted } from '@/features/progress/hooks';
+import { cn } from '@/lib/utils';
+import { useToastStore } from '@/stores/useToastStore';
 import type { LessonDetail } from '@/types/curriculum';
 import { ProPaywallCard } from './ProPaywallCard';
 import { QueryErrorPanel } from './QueryErrorPanel';
+import { VocabAutoPlayBar } from './VocabAutoPlayBar';
 import { useLessonDetail } from './hooks';
+import { useVocabAutoPlay } from './useVocabAutoPlay';
 
 /** Route modal `/lessons/:lessonId` (background = "/" giữ nguyên `?level=&tab=`); F5 vẫn mở đúng bài (FE.md §4.2, §8.1). */
 export function LessonDetailModal() {
@@ -78,6 +82,14 @@ function LessonBody({ lesson, search }: { lesson: LessonDetail; search: string }
   quizSearch.set('level', lesson.level);
   quizSearch.set('tab', 'grammar');
   quizSearch.set('lesson', lesson.id);
+  const toast = useToastStore((s) => s.push);
+  const playItems = useMemo(() => lesson.vocab.map((v) => ({ text: v.furigana, audioUrl: v.audioUrl })), [lesson.vocab]);
+  const player = useVocabAutoPlay(playItems);
+  const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
+  // Cuộn từ đang đọc vào giữa khung nhìn.
+  useEffect(() => {
+    if (player.status === 'playing' && player.index >= 0) rowRefs.current[player.index]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [player.index, player.status]);
   return (
     <div className="space-y-6">
       <p className="text-xs font-bold uppercase text-slate-500">
@@ -92,9 +104,24 @@ function LessonBody({ lesson, search }: { lesson: LessonDetail; search: string }
 
       <section aria-labelledby="vocab-h">
         <h3 id="vocab-h" className="mb-2 text-base font-extrabold">Từ vựng & Kanji ({lesson.vocab.length})</h3>
+        {lesson.vocab.length > 0 && (
+          <VocabAutoPlayBar
+            player={player}
+            total={lesson.vocab.length}
+            onUnsupported={() => toast('Trình duyệt chưa hỗ trợ phát âm tiếng Nhật.', 'error')}
+          />
+        )}
         <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
-          {lesson.vocab.map((v) => (
-            <li key={v.id} className="flex items-start justify-between gap-3 p-3">
+          {lesson.vocab.map((v, i) => (
+            <li
+              key={v.id}
+              ref={(el) => { rowRefs.current[i] = el; }}
+              aria-current={player.status !== 'idle' && player.index === i ? 'true' : undefined}
+              className={cn(
+                'flex items-start justify-between gap-3 p-3 transition-colors',
+                player.status !== 'idle' && player.index === i && 'bg-blue-50 ring-2 ring-inset ring-blue-300',
+              )}
+            >
               <div>
                 <p className="text-xl font-bold"><FuriganaRuby kanji={v.kanji} furigana={v.furigana} /></p>
                 {v.hanViet && <span className="mr-2 rounded bg-rose-100 px-1.5 py-0.5 text-xs font-bold text-rose-800">{v.hanViet}</span>}
