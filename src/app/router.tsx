@@ -24,20 +24,24 @@ export const routes: RouteObject[] = [
   { path: '/register', element: <RegisterPage /> },
   { path: '/auth/callback', element: <OAuthCallbackPage /> },
   {
-    element: <RequireAuth />,
+    // Trang học CÔNG KHAI: khách học thử bài Free (không lưu tiến độ/XP); đăng nhập thì như cũ.
+    element: <StudentLayout />,
     children: [
-      { element: <StudentLayout />, children: [
-          {
-            // "/" là nền; modal là route con nên F5 giữ nguyên modal và ?level=&tab= (FE.md §4.2)
-            path: '/',
-            element: <HomePage />,
-            children: [
-              { path: 'lessons/:lessonId', element: <LessonDetailModal /> },
-              { path: 'pricing', element: <PricingModal /> },
-            ],
-          },
+      {
+        // "/" là nền; modal là route con nên F5 giữ nguyên modal và ?level=&tab= (FE.md §4.2)
+        path: '/',
+        element: <HomePage />,
+        children: [
+          { path: 'lessons/:lessonId', element: <LessonDetailModal /> },
+          // Mua gói cần tài khoản ⇒ khách bị đưa tới /login?next=/pricing rồi quay lại.
+          { path: 'pricing', element: <RequireAuth />, children: [{ index: true, element: <PricingModal /> }] },
         ],
       },
+    ],
+  },
+  {
+    element: <RequireAuth />,
+    children: [
       {
         path: '/admin',
         element: <RequireRole role="admin">{lazyEl(<AdminLayout />)}</RequireRole>,

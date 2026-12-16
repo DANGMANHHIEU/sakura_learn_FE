@@ -15,7 +15,7 @@ const INTERACTIVE = 'a,button,input,select,textarea,[role="dialog"] *';
  * optimistic) rồi sang thẻ kế; không có `onStatus` ⇒ chỉ xem (hai nút bị vô hiệu). Rỗng ⇒ trạng thái rỗng, không chèn thẻ giả (FE.md §6).
  * Bàn phím: Space lật, ←/→ chuyển thẻ.
  */
-export function FlashcardDeck({ cards, onStatus }: { cards: Flashcard[]; onStatus?: (card: Flashcard, status: 'mastered' | 'review') => void }) {
+export function FlashcardDeck({ cards, onStatus, showXp = true }: { cards: Flashcard[]; onStatus?: (card: Flashcard, status: 'mastered' | 'review') => void; /** false: khách học thử (không cộng XP) */ showXp?: boolean }) {
   const index = useUiStore((s) => s.flashcardIndex);
   const flipped = useUiStore((s) => s.flashcardFlipped);
   const setFlashcard = useUiStore((s) => s.setFlashcard);
@@ -90,7 +90,7 @@ export function FlashcardDeck({ cards, onStatus }: { cards: Flashcard[]; onStatu
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Button variant="secondary" disabled={total === 0} onClick={() => go(-1)}><ChevronLeft aria-hidden="true" size={16} /> Thẻ trước</Button>
         <Button variant="secondary" disabled={!card || !onStatus} onClick={() => mark('review')}>Cần ôn lại</Button>
-        <Button variant="secondary" disabled={!card || !onStatus} onClick={() => mark('mastered')}>Đã thuộc (+10 XP)</Button>
+        <Button variant="secondary" disabled={!card || !onStatus} onClick={() => mark('mastered')}>{showXp ? 'Đã thuộc (+10 XP)' : 'Đã thuộc'}</Button>
         <Button variant="secondary" disabled={total === 0} onClick={() => go(1)}>Thẻ tiếp <ChevronRight aria-hidden="true" size={16} /></Button>
       </div>
     </section>

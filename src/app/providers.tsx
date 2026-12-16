@@ -1,9 +1,10 @@
-import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useState, type ReactNode } from 'react';
+import { QueryCache, QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState, type ReactNode } from 'react';
 import { describeError, isApiError } from '@/api/errors';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { ToastHost } from '@/components/ui/ToastHost';
 import { useAuthBootstrap } from '@/features/auth/useAuth';
+import { useAuthStore } from '@/stores/useAuthStore';
 import { useToastStore } from '@/stores/useToastStore';
 
 export function makeQueryClient() {
@@ -29,6 +30,14 @@ export function makeQueryClient() {
 
 function Bootstrap({ children }: { children: ReactNode }) {
   useAuthBootstrap();
+  const qc = useQueryClient();
+  // Khách vừa đăng nhập/đăng ký ⇒ dữ liệu đã cache theo quyền khách (khóa Pro, chưa có tiến độ) phải tải lại.
+  useEffect(
+    () => useAuthStore.subscribe((s, prev) => {
+      if (prev.status === 'anonymous' && s.status === 'authenticated') void qc.invalidateQueries();
+    }),
+    [qc],
+  );
   return <>{children}</>;
 }
 

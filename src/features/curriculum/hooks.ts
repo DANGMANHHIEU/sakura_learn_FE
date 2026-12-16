@@ -7,7 +7,8 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { useUiStore } from '@/stores/useUiStore';
 import type { JlptLevel, JlptLevelMeta } from '@/types/curriculum';
 
-const useAuthed = () => useAuthStore((s) => s.status === 'authenticated');
+/** Chờ kiểm tra phiên xong rồi mới tải: khách và người đăng nhập đều xem được (khách = gói Free, không có tiến độ). */
+const useAuthReady = () => useAuthStore((s) => s.status !== 'unknown');
 
 /**
  * Dữ liệu ghép bị suy giảm (X-Degraded) KHÔNG được giữ lâu: staleTime ngắn + tự lấy lại sau vài giây (FE.md §10.2).
@@ -20,20 +21,20 @@ function useFreshness() {
 
 /** Siêu dữ liệu cấp độ: cache lâu; API lỗi thì dùng bản dự phòng (FE.md §8.1). */
 export function useLevelMeta(level: JlptLevel): { meta: JlptLevelMeta; fromFallback: boolean } {
-  const authed = useAuthed();
+  const authed = useAuthReady();
   const q = useQuery({ queryKey: queryKeys.levels, queryFn: curriculumApi.levels, enabled: authed, staleTime: Infinity });
   const found = q.data?.find((m) => m.level === level);
   return { meta: found ?? FALLBACK_LEVEL_META[level], fromFallback: !found };
 }
 
 export function useLessons(level: JlptLevel) {
-  const authed = useAuthed();
+  const authed = useAuthReady();
   const fresh = useFreshness();
   return useQuery({ queryKey: queryKeys.lessons(level), queryFn: () => curriculumApi.lessons(level), enabled: authed, ...fresh });
 }
 
 export function useLessonDetail(id: string | undefined, enabled = true) {
-  const authed = useAuthed();
+  const authed = useAuthReady();
   const fresh = useFreshness();
   return useQuery({
     queryKey: queryKeys.lesson(id ?? ''),
@@ -46,7 +47,7 @@ export function useLessonDetail(id: string | undefined, enabled = true) {
 }
 
 export function useFlashcards(level: JlptLevel, enabled = true) {
-  const authed = useAuthed();
+  const authed = useAuthReady();
   const fresh = useFreshness();
   return useQuery({ queryKey: queryKeys.flashcards(level), queryFn: () => curriculumApi.flashcards(level), enabled: authed && enabled, ...fresh });
 }

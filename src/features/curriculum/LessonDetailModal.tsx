@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { GrammarPatternList } from '@/features/grammar-quiz/GrammarPatternList';
-import { useMe } from '@/features/auth/useAuth';
+import { authHref, useIsGuest, useMe } from '@/features/auth/useAuth';
 import { useSetLessonCompleted } from '@/features/progress/hooks';
 import { cn } from '@/lib/utils';
 import { useToastStore } from '@/stores/useToastStore';
@@ -23,8 +23,9 @@ import { useVocabAutoPlay } from './useVocabAutoPlay';
 /** Route modal `/lessons/:lessonId` (background = "/" giữ nguyên `?level=&tab=`); F5 vẫn mở đúng bài (FE.md §4.2, §8.1). */
 export function LessonDetailModal() {
   const { lessonId } = useParams();
-  const { search } = useLocation();
+  const { pathname, search } = useLocation();
   const navigate = useNavigate();
+  const guest = useIsGuest();
   const q = useLessonDetail(lessonId);
   const close = () => navigate({ pathname: '/', search });
   const setCompleted = useSetLessonCompleted();
@@ -50,7 +51,15 @@ export function LessonDetailModal() {
       footer={
         <>
           <Button variant="secondary" onClick={close}>Đóng</Button>
-          {d && (
+          {d && guest && (
+            <Link
+              to={authHref('login', pathname + search)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-torii px-4 py-2.5 text-sm font-bold text-white shadow-soft hover:bg-rose-700"
+            >
+              Đăng nhập để lưu tiến độ (+50 XP)
+            </Link>
+          )}
+          {d && !guest && (
             <Button
               variant={d.completed ? 'secondary' : 'primary'}
               loading={setCompleted.isPending}

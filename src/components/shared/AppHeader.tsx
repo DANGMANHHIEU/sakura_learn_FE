@@ -1,11 +1,13 @@
 import { Crown, Flame, LogOut, Settings, Star } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useLogout, useMe } from '@/features/auth/useAuth';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { authHref, useIsGuest, useLogout, useMe } from '@/features/auth/useAuth';
 import { useMeStats } from '@/features/progress/hooks';
 import { useToastStore } from '@/stores/useToastStore';
 
 export function AppHeader() {
   const { data: me } = useMe();
+  const guest = useIsGuest();
+  const { pathname, search } = useLocation();
   const logout = useLogout();
   const navigate = useNavigate();
   const { data: stats } = useMeStats();
@@ -52,16 +54,25 @@ export function AppHeader() {
               </Link>
             )
           )}
-          <span className="hidden text-sm text-slate-300 md:inline">{me?.fullName}</span>
-          <button
-            type="button"
-            aria-label="Đăng xuất"
-            disabled={logout.isPending}
-            onClick={() => logout.mutate(undefined, { onSettled: () => navigate('/login', { replace: true }) })}
-            className="rounded-lg p-2 hover:bg-white/10"
-          >
-            <LogOut aria-hidden="true" size={18} />
-          </button>
+          {guest ? (
+            <>
+              <Link to={authHref('login', pathname + search)} className="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/10">Đăng nhập</Link>
+              <Link to={authHref('register', pathname + search)} className="rounded-lg bg-torii px-3 py-2 text-sm font-bold hover:bg-rose-700">Đăng ký</Link>
+            </>
+          ) : (
+            <>
+              <span className="hidden text-sm text-slate-300 md:inline">{me?.fullName}</span>
+              <button
+                type="button"
+                aria-label="Đăng xuất"
+                disabled={logout.isPending}
+                onClick={() => logout.mutate(undefined, { onSettled: () => navigate('/login', { replace: true }) })}
+                className="rounded-lg p-2 hover:bg-white/10"
+              >
+                <LogOut aria-hidden="true" size={18} />
+              </button>
+            </>
+          )}
         </nav>
       </div>
     </header>

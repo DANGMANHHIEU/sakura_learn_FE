@@ -22,6 +22,12 @@ export function useMe() {
   return useQuery<Me>({ queryKey: queryKeys.me, queryFn: authApi.me, enabled: authed, staleTime: 30_000 });
 }
 
+/** Khách = đã kiểm tra phiên xong và KHÔNG đăng nhập (học thử: không lưu tiến độ, không XP). */
+export const useIsGuest = () => useAuthStore((s) => s.status === 'anonymous');
+
+/** Link tới trang đăng nhập/đăng ký, quay lại đúng chỗ đang học sau khi xong. */
+export const authHref = (page: 'login' | 'register', next: string) => `/${page}?next=${encodeURIComponent(next)}`;
+
 export function useLogin() {
   const qc = useQueryClient();
   return useMutation({

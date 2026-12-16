@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Jp } from '@/components/shared/Jp';
+import { authHref, useIsGuest } from '@/features/auth/useAuth';
 import { ProPaywallCard } from '@/features/curriculum/ProPaywallCard';
 import { useAnswerQuiz } from '@/features/progress/hooks';
 import { isProLock, notifyWriteError } from '@/features/progress/writeErrors';
@@ -17,6 +19,8 @@ interface Answered { selected: number; result: QuizAnswerResult }
  */
 export function MiniQuizView({ quizzes }: { quizzes: QuizQuestion[] }) {
   const answer = useAnswerQuiz();
+  const guest = useIsGuest();
+  const { pathname, search } = useLocation();
   const [done, setDone] = useState<Record<string, Answered>>({});
   const [pending, setPending] = useState<string | null>(null);
   const [locked, setLocked] = useState(false);
@@ -36,6 +40,12 @@ export function MiniQuizView({ quizzes }: { quizzes: QuizQuestion[] }) {
 
   return (
     <section aria-label="Mini Quiz" className="space-y-5">
+      {guest && (
+        <p className="rounded-xl bg-sky-50 px-3 py-2 text-sm text-sky-900">
+          Bạn vẫn được chấm đúng/sai bình thường, nhưng kết quả <b>không được lưu và không cộng XP</b>.{' '}
+          <Link to={authHref('login', pathname + search)} className="font-bold underline">Đăng nhập để tích điểm</Link>
+        </p>
+      )}
       {quizzes.map((q, qi) => {
         const a = done[q.id];
         return (

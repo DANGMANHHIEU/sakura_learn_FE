@@ -35,6 +35,12 @@ function withUser(fn: (u: MockUser, ctx: { request: Request; params: Record<stri
     return u ? fn(u, { request, params }) : unauth();
   };
 }
+/** Endpoint công khai (học thử): không có Bearer ⇒ khách = gói Free, không có tiến độ, không bao giờ được ghi. */
+const GUEST: MockUser = { id: '__guest__', email: '', password: '', fullName: 'Khách', role: 'student' };
+const isGuest = (u: MockUser) => u === GUEST;
+function withViewer(fn: Parameters<typeof withUser>[0]) {
+  return ({ request, params }: { request: Request; params: Record<string, string | readonly string[] | undefined> }) => fn(currentUser(request) ?? GUEST, { request, params });
+}
 const withAdmin = (fn: Parameters<typeof withUser>[0]) => withUser((u, c) => (u.role === 'admin' ? fn(u, c) : forbidden()));
 
 const published = (l: AdminLesson) => l.status === 'published';
@@ -146,17 +152,17 @@ const learner: HttpHandler[] = [
     db.settings.set(u.id, next);
     return HttpResponse.json(next);
   })),
-  http.get(`${P}/levels`, withUser(() => HttpResponse.json(db.levels, { headers: { 'Cache-Control': 'public, max-age=3600' } }))),
-  http.get(`${P}/levels/:level/lessons`, withUser((u, { params }) =>
+  http.get(`${P}/levels`, withViewer(() => HttpResponse.json(db.levels, { headers: { 'Cache-Control': 'public, max-age=3600' } }))),
+  http.get(`${P}/levels/:level/lessons`, withViewer((u, { params }) =>
     HttpResponse.json(db.lessons.filter((l) => l.level === asLevel(params.level) && published(l)).sort((a, b) => a.sortOrder - b.sortOrder).map((l) => summary(u, l))),
   )),
-  http.get(`${P}/levels/:level/flashcards`, withUser((u, { params }) =>
+  http.get(`${P}/levels/:level/flashcards`, withViewer((u, { params }) =>
     HttpResponse.json(
       db.lessons.filter((l) => l.level === asLevel(params.level) && published(l) && canView(u, l)).sort((a, b) => a.sortOrder - b.sortOrder)
         .flatMap((l) => l.vocab.map((v) => ({ ...v, lessonId: l.id, status: db.cards.get(u.id)?.get(v.id) }))),
     ),
   )),
-  http.get(`${P}/lessons/:id`, withUser((u, { params }) => {
+  http.get(`${P}/lessons/:id`, withViewer((u, { params }) => {
     const l = db.lessons.find((x) => x.id === params.id && published(x));
     if (!l) return problem(404, 'NOT_FOUND', 'Không tìm thấy bài học');
     if (!canView(u, l)) return problem(403, 'LESSON_REQUIRES_PRO', 'Cần gói Sakura Pro', { detail: 'Bài học này thuộc gói Pro.' });
@@ -186,7 +192,7 @@ const learner: HttpHandler[] = [
     const xpAwarded = status === 'mastered' ? db.awardXp(u.id, 'card', String(params.vocabId), 10) : 0;
     return HttpResponse.json({ xpAwarded, totalXp: db.totalXp(u.id) });
   })),
-  http.post(`${P}/quiz-questions/:id/answers`, withUser(async (u, { params, request }) => {
+  http.post(`${P}/quiz-questions/:id/answers`, withViewer(async (u, { params, request }) => {
     const l = db.lessons.find((x) => x.quizzes.some((q) => q.id === params.id));
     const q = l?.quizzes.find((x) => x.id === params.id);
     if (!l || !q) return problem(404, 'NOT_FOUND', 'Không tìm thấy câu hỏi');
@@ -194,6 +200,7 @@ const learner: HttpHandler[] = [
     const { selectedIndex } = (await request.json()) as { selectedIndex: number };
     if (![0, 1, 2, 3].includes(selectedIndex)) return problem(422, 'VALIDATION_FAILED', 'Dữ liệu không hợp lệ', { fieldErrors: [{ field: 'selectedIndex', message: 'Phải từ 0 đến 3' }] });
     const correct = selectedIndex === q.correctIndex;
+    if (isGuest(u)) return HttpResponse.json({ correct, correctIndex: q.correctIndex, explanation: q.explanation, xpAwarded: 0, totalXp: 0 });   // khách: chỉ chấm
     const xpAwarded = correct ? db.awardXp(u.id, 'quiz', q.id, 20) : 0;
     return HttpResponse.json({ correct, correctIndex: q.correctIndex, explanation: q.explanation, xpAwarded, totalXp: db.totalXp(u.id) });
   })),
